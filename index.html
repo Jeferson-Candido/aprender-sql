@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aprender SQL</title>
+<meta name="claude:search" content="Site em português para aprender SQL e banco de dados, com um mini curso em lições, exemplos de consultas e contato por e-mail. Visual colorido e vivo.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light;--bg:#f7f8fc;--card:#fff;--fg:#141a33;--line:#dfe3ef;--violet:#4b32c3;--cyan:#00a9bd}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1124;--card:#171d36;--fg:#eef0fa;--line:#2b3354}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1124;--card:#171d36;--fg:#eef0fa;--line:#2b3354}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:500 16px/1.6 'Bricolage Grotesque',system-ui,sans-serif}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.7}
+nav,section,header,footer{padding-left:max(18px,calc(50% - 500px));padding-right:max(18px,calc(50% - 500px))}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--card);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:12}
+nav a{color:var(--fg);text-decoration:none;margin-right:14px}nav b{font-weight:800}
+header{background:linear-gradient(120deg,rgba(20,16,74,.95),rgba(75,50,195,.88));color:#fff;padding-top:56px;padding-bottom:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px;align-items:center}
+h1{font-size:clamp(2.2rem,7vw,3.6rem);line-height:1.05;margin:12px 0;font-weight:800}
+.selo{display:inline-block;background:#ffd60a;color:#141a33;border-radius:99px;padding:2px 12px;font-size:13px;font-weight:800}
+header pre{font-size:16px;padding:22px;background:#0b0f22;color:#7ef0ff;border:1px solid #3b3f7a;box-shadow:0 20px 40px #0006}
+pre{background:#10152c;color:#e8ecff;padding:14px;border-radius:10px;overflow-x:auto;font-size:14px}
+section{padding-top:40px;padding-bottom:40px}h2{font-size:1.7rem;margin:0 0 16px}
+button,.btn{font-family:inherit;font-weight:800;font-size:15px;border:0;border-radius:8px;padding:11px 20px;background:var(--violet);color:#fff;cursor:pointer;text-decoration:none;display:inline-block;margin:0 8px 8px 0}
+header .btn{background:#ffd60a;color:#141a33}header .btn+.btn{background:transparent;color:#fff;border:2px solid #fff8;padding:9px 18px}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:20px;counter-reset:aula}
+article{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--violet);border-radius:14px;padding:18px;box-shadow:0 8px 24px #141a3314;min-width:0;counter-increment:aula}
+article:nth-child(3n+2){border-top-color:var(--cyan)}article:nth-child(3n){border-top-color:#ff2e88}
+article::before{content:"AULA " counter(aula) " · GRÁTIS";font-size:12px;font-weight:800;opacity:.65}
+article h3{margin:4px 0;font-size:1.2rem}article p{white-space:pre-wrap}
+footer{background:#10152c;color:#fff;padding-top:36px;padding-bottom:36px;overflow-wrap:anywhere}
+input,textarea,select{width:100%;font:inherit;padding:10px;margin:4px 0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}#sql{font-family:monospace}
+.rola{overflow:auto;max-height:320px}table{border-collapse:collapse;width:100%;background:var(--card);font-size:14px}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}th{background:var(--violet);color:#fff;position:sticky;top:0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<nav><b>Aprendendo SQL</b><div><a href="#curso">Aulas</a><a href="#exercicios">Exercícios</a><a href="#contato">Contato</a><button id="compartilhar" style="margin:0">Compartilhar</button><span id="aviso" role="status" style="display:block;font-size:13px;user-select:all;overflow-wrap:anywhere"></span></div></nav>
+<header>
+<div><span class="selo">100% GRATUITO</span>
+<h1>Aprendendo SQL com Jeferson</h1>
+<p id="sub"></p>
+<a class="btn" href="#curso">Começar agora</a><a class="btn" href="#exercicios">Praticar exercícios</a>
+<p>✓ Aulas curtas ✓ Exemplos práticos ✓ Correção na hora</p></div>
+<pre>SELECT conhecimento
+FROM aprender_sql
+WHERE vontade = TRUE;</pre>
+</header>
+<section id="admin" hidden>
+<button id="toggle">Editar site</button>
+<div id="panel" hidden>
+<label>Texto de apresentação<input id="fsub"></label>
+<button id="savesub">Salvar texto</button>
+<h2 id="ftitle">Nova lição</h2>
+<label>Título<input id="ft"></label>
+<label>Explicação<textarea id="fx" rows="3"></textarea></label>
+<label>Exemplo em SQL<textarea id="fc" rows="3"></textarea></label>
+<button id="save">Salvar lição</button><button id="cancel">Limpar</button>
+<p id="msg" role="status"></p>
+</div>
+</section>
+<section id="curso">
+<h2>Trilha do curso</h2>
+<div id="list"></div>
+</section>
+<section id="exercicios" hidden>
+<h2>Exercícios</h2>
+<p>Todos usam a tabela <b>alunos</b>:</p>
+<div id="tabela" class="rola"></div>
+<h3>Pratique no seu computador</h3>
+<p>Copie o código abaixo e execute no PostgreSQL, MySQL ou SQLite para criar a mesma tabela.</p>
+<pre id="criar"></pre>
+<button id="copiar">Copiar código</button><span id="copiado" role="status"></span>
+<p><label>Escolha o exercício<select id="qual"></select></label></p>
+<p id="enun"></p>
+<label>Sua consulta<textarea id="sql" rows="4" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="SELECT ..."></textarea></label>
+<button id="rodar">Executar</button><button id="ver">Ver resposta</button>
+<p id="ret" role="status"></p>
+<div id="saida" class="rola"></div>
+</section>
+<footer id="contato">
+<h2>Ficou com dúvida?</h2>
+<p>Escreva para Jefersoncandidojcv@gmail.com</p>
+<a class="btn" href="mailto:Jefersoncandidojcv@gmail.com">Enviar e-mail</a>
+</footer>
+<script>
+const $=id=>document.getElementById(id);
+let data={sub:'Banco de dados explicado do zero, com exemplos curtos para você praticar.',lessons:[
+{t:'O que é um banco de dados',x:'É um lugar organizado para guardar informações em tabelas, com linhas e colunas.',c:''},
+{t:'SELECT: consultar dados',x:'Escolha quais colunas quer ver e de qual tabela.',c:'SELECT nome, cidade\nFROM alunos;'},
+{t:'WHERE: filtrar',x:'Traga apenas as linhas que atendem a uma condição.',c:"SELECT nome\nFROM alunos\nWHERE cidade = 'Recife';"},
+{t:'ORDER BY: ordenar',x:'Organize o resultado em ordem crescente ou decrescente.',c:'SELECT nome, nota\nFROM alunos\nORDER BY nota DESC;'},
+{t:'GROUP BY e HAVING: resumir dados',x:'Agrupe linhas para calcular totais e médias. HAVING filtra os grupos já calculados.',c:'SELECT curso, AVG(nota) AS media\nFROM alunos\nGROUP BY curso\nHAVING AVG(nota) >= 7;'},
+{t:'JOIN: unir tabelas',x:'Combine tabelas por uma coluna em comum. Neste exemplo, imagine também uma tabela cursos.',c:'SELECT a.nome, c.duracao\nFROM alunos a\nINNER JOIN cursos c ON c.nome = a.curso;'},
+{t:'Subconsultas',x:'Use o resultado de uma consulta dentro de outra.',c:'SELECT nome, nota\nFROM alunos\nWHERE nota > (SELECT AVG(nota) FROM alunos);'},
+{t:'CASE: criar condições',x:'Classifique os dados conforme regras que você define.',c:"SELECT nome,\n  CASE WHEN nota >= 7 THEN 'Aprovado'\n       ELSE 'Revisar' END AS situacao\nFROM alunos;"},
+{t:'CTE: organizar consultas com WITH',x:'Dê um nome a um resultado intermediário para deixar a consulta mais legível.',c:'WITH medias AS (\n  SELECT curso, AVG(nota) AS media\n  FROM alunos\n  GROUP BY curso\n)\nSELECT * FROM medias\nWHERE media >= 7;'},
+{t:'Funções de janela',x:'Calcule posições e comparações sem juntar as linhas. Aqui, o ranking é por curso.',c:'SELECT nome, curso, nota,\n  RANK() OVER (\n    PARTITION BY curso ORDER BY nota DESC\n  ) AS posicao\nFROM alunos;'},
+{t:'Índices: acelerar buscas',x:'Um índice pode tornar consultas mais rápidas em tabelas grandes, mas ocupa espaço e tem custo nas gravações.',c:'CREATE INDEX idx_alunos_cidade\nON alunos (cidade);'}]};
+let ref=null,owner=false,ready=false,edit=-1,editing=false;
+function el(tag,text){const e=document.createElement(tag);e.textContent=text;return e}
+function render(){
+$('sub').textContent=data.sub;
+$('list').replaceChildren(...data.lessons.map((l,i)=>{
+const a=el('article','');a.append(el('h3',l.t),el('p',l.x));
+if(l.c)a.append(el('pre',l.c));
+if(editing){
+const b=el('button','Editar'),d=el('button','Excluir');
+b.onclick=()=>{edit=i;$('ft').value=l.t;$('fx').value=l.x;$('fc').value=l.c;$('ftitle').textContent='Editar lição';$('ftitle').scrollIntoView()};
+d.onclick=()=>{if(d.textContent==='Excluir'){d.textContent='Confirmar exclusão';return}
+const n=data.lessons.filter((_,j)=>j!==i);clear();store({...data,lessons:n})};
+a.append(b,d)}
+return a}))}
+function clear(){edit=-1;$('ft').value=$('fx').value=$('fc').value='';$('ftitle').textContent='Nova lição'}
+async function store(next){
+try{await ref.set(next);data=next;render();$('msg').textContent='Salvo.';return true}
+catch(e){$('msg').textContent='Não foi possível salvar. Tente de novo.';return false}}
+$('toggle').onclick=()=>{editing=!editing;$('panel').hidden=!editing;$('toggle').textContent=editing?'Sair da edição':'Editar site';$('fsub').value=data.sub;render()};
+$('savesub').onclick=()=>store({...data,sub:$('fsub').value});
+$('cancel').onclick=clear;
+$('save').onclick=async()=>{
+const l={t:$('ft').value.trim(),x:$('fx').value,c:$('fc').value};
+if(!l.t){$('msg').textContent='Escreva um título para a lição.';return}
+const n=[...data.lessons];if(edit<0)n.push(l);else n[edit]=l;
+if(await store({...data,lessons:n}))clear()};
+function showAdmin(){$('admin').hidden=!(owner&&ready)}
+
+function cena(){
+const c=$('bg'),g=c.getContext('2d'),calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,a=0;
+const nos=Array.from({length:34},(_,i)=>[Math.sin(i*12.9)*620,-120-Math.abs(Math.sin(i*4.7))*330,Math.sin(i*7.3)*420]);
+function medir(){const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*r;c.height=H*r;g.setTransform(r,0,0,r,0,0);if(calmo)quadro(0)}
+function P(x,y,z){const X=x*Math.cos(a)-z*Math.sin(a),Z=x*Math.sin(a)+z*Math.cos(a),k=700/(900+Z)*Math.max(.6,Math.min(1.3,W/1000));return[W/2+X*k,H*.68+(y+Z*.22)*k,k,Z]}
+function linha(p,q,o){g.globalAlpha=o;g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);g.stroke()}
+function face(o,...q){g.globalAlpha=o;g.beginPath();q.forEach(p=>g.lineTo(p[0],p[1]));g.closePath();g.fill();g.globalAlpha=o*1.6;g.stroke()}
+function quadro(ms){
+const t=ms/1000;a=Math.sin(t*.12)*.28;g.clearRect(0,0,W,H);g.lineWidth=1;g.strokeStyle='#5f7cff';
+for(let i=-6;i<=6;i++){linha(P(i*110,150,-500),P(i*110,150,500),.16);linha(P(-660,150,i*83),P(660,150,i*83),.16)}
+const barras=[];
+for(let i=0;i<7;i++)for(let j=0;j<3;j++)barras.push([(i-3)*150+(i>3?70:-70),(j-1)*170,60+i*18+j*25+Math.sin(t*.6+i+j*2)*22]);
+barras.sort((m,n)=>P(n[0],0,n[1])[3]-P(m[0],0,m[1])[3]);
+barras.forEach(([x,z,h])=>{const v=(dx,y,dz)=>P(x+dx,y,z+dz),y=150,T=150-h,d=26;
+g.fillStyle=g.strokeStyle=x>0?'#00b8d4':'#6a5cff';
+const lado=a>0?d:-d;
+face(.1,v(lado,y,-d),v(lado,y,d),v(lado,T,d),v(lado,T,-d));
+face(.18,v(-d,y,-d),v(d,y,-d),v(d,T,-d),v(-d,T,-d));
+face(.32,v(-d,T,-d),v(d,T,-d),v(d,T,d),v(-d,T,d))});
+const q=nos.map(([x,y,z],i)=>P(x,y+Math.sin(t*.5+i)*12,z));
+g.strokeStyle=g.fillStyle='#5f9dff';
+q.forEach((p,i)=>{for(let j=i+1;j<q.length;j++){const d=Math.hypot(nos[i][0]-nos[j][0],nos[i][1]-nos[j][1],nos[i][2]-nos[j][2]);if(d<300)linha(p,q[j],.25*(1-d/300))}
+g.globalAlpha=.5;g.beginPath();g.arc(p[0],p[1],3.5*p[2],0,7);g.fill()})}
+addEventListener('resize',medir);medir();
+if(!calmo)requestAnimationFrame(function loop(ms){quadro(ms);requestAnimationFrame(loop)})
+}
+cena();
+render();
+(async()=>{
+if(!window.claude)return;
+const user=await claude.use('user');owner=(await user?.isOwner())??false;
+const db=await claude.use('db');if(!db)return;
+ref=db.doc('site/content');
+ref.onSnapshot(s=>{
+if(s.exists){const d=s.data();data={sub:d.sub,lessons:[...d.lessons]};render()}
+if(s.exists||!s.metadata?.fromCache){ready=true;showAdmin()}
+},()=>{});
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-asm.js"></script>
+<script>
+(()=>{
+const base="CREATE TABLE alunos(id INTEGER,nome TEXT,cidade TEXT,idade INTEGER,curso TEXT,nota REAL);INSERT INTO alunos VALUES(1,'Ana','Recife',22,'SQL',9.1),(2,'Bruno','Varginha',31,'Power BI',7.4),(3,'Carla','Recife',27,'SQL',8.3),(4,'Diego','Curitiba',19,'Python',6.0),(5,'Elisa','Varginha',24,'SQL',9.7),(6,'Fábio','São Paulo',35,'Power BI',5.8),(7,'Gabi','Curitiba',29,'SQL',7.9),(8,'Hugo','São Paulo',21,'Python',8.8);";
+const ex=[
+['Mostre todas as colunas de todos os alunos.','SELECT * FROM alunos'],
+['Mostre apenas o nome e a cidade.','SELECT nome, cidade FROM alunos'],
+['Mostre o nome dos alunos de Recife.',"SELECT nome FROM alunos WHERE cidade = 'Recife'"],
+['Mostre nome e nota de quem tirou 8 ou mais.','SELECT nome, nota FROM alunos WHERE nota >= 8'],
+['Mostre nome e nota, da maior nota para a menor.','SELECT nome, nota FROM alunos ORDER BY nota DESC'],
+['Quantos alunos fazem o curso de SQL?',"SELECT COUNT(*) FROM alunos WHERE curso = 'SQL'"],
+['Mostre cada curso e sua média de nota.','SELECT curso, AVG(nota) FROM alunos GROUP BY curso']];
+let SQL;
+const run=q=>{const d=new SQL.Database();try{d.run(base);return d.exec(q)[0]}finally{d.close()}};
+function tabela(alvo,r){const t=document.createElement('table');[r.columns,...r.values].forEach((l,i)=>{const tr=t.insertRow();l.forEach(v=>{const c=document.createElement(i?'td':'th');c.textContent=v===null?'NULL':v;tr.append(c)})});alvo.replaceChildren(t)}
+function limpar(){$('enun').textContent=ex[$('qual').value][0];$('sql').value=$('ret').textContent='';$('saida').replaceChildren()}
+function rota(){const p=location.hash==='#exercicios';$('exercicios').hidden=!p;$('curso').hidden=p;if(p)$('exercicios').scrollIntoView();else if(location.hash==='#curso')$('curso').scrollIntoView()}
+ex.forEach((e,i)=>$('qual').add(new Option('Exercício '+(i+1),i)));
+$('qual').onchange=limpar;
+$('criar').textContent=base.replace(/;/g,';\n').replace('VALUES','VALUES\n  ').replace(/\),\(/g,'),\n  (').replace('alunos(','alunos (\n  ').replace(/(INTEGER|TEXT),/g,'$1,\n  ').replace('REAL)','REAL\n)').trim();
+$('copiar').onclick=async()=>{
+try{await navigator.clipboard.writeText($('criar').textContent);$('copiado').textContent='Copiado!'}
+catch(e){getSelection().selectAllChildren($('criar'));$('copiado').textContent='Código selecionado: use Copiar no seu aparelho.'}};
+limpar();addEventListener('hashchange',rota);rota();
+$('ver').onclick=()=>{$('sql').value=ex[$('qual').value][1]+';'};
+$('rodar').onclick=()=>{
+if(!SQL){$('ret').textContent='O executor de SQL ainda não carregou. Aguarde ou recarregue a página.';return}
+$('saida').replaceChildren();
+try{const e=ex[$('qual').value][1],r=run($('sql').value),ok=run(e);
+if(!r){$('ret').textContent='A consulta não retornou linhas.';return}
+tabela($('saida'),r);
+const norm=x=>{const v=x.values.map(l=>JSON.stringify(l));return JSON.stringify(e.includes('ORDER BY')?v:v.sort())};
+$('ret').textContent=norm(r)===norm(ok)?'Correto! Muito bem.':'Ainda não é o resultado esperado. Tente de novo.'}
+catch(err){$('ret').textContent='Erro na consulta: '+err.message}};
+if(window.initSqlJs)initSqlJs().then(s=>{SQL=s;tabela($('tabela'),run('SELECT * FROM alunos'))});
+else $('tabela').textContent='Não foi possível carregar a tabela. Recarregue a página.';
+})();
+</script>
+<script>
+document.getElementById('compartilhar').onclick=async()=>{
+const url=location.href.split('#')[0],a=document.getElementById('aviso');
+try{if(navigator.share){await navigator.share({title:'Aprendendo SQL com Jeferson',url});return}}
+catch(e){if(e.name==='AbortError')return}
+try{await navigator.clipboard.writeText(url);a.textContent='Link copiado!'}
+catch(e){a.textContent=url}};
+</script>
+</body>
+</html>
